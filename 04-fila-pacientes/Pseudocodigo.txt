@@ -1,0 +1,30 @@
+FIFO (First In, First Out)
+ALGORITMO "Fila_Clinica_Vida"
+VAR
+    fila: LISTA
+    paciente: REGISTRO
+    i: INTEIRO
+INICIO
+    fila <- lista vazia
+    // Inserir tres pacientes na fila
+    PARA i DE 1 ATE 3 FACA
+        ESCREVA("Digite o nome do paciente:")
+        LEIA(paciente.nome)
+        ESCREVA("Digite o CPF do paciente:")
+        LEIA(paciente.cpf)
+        INSERIR_NO_FINAL(fila, paciente)
+    FIMPARA
+    // Exibir fila inicial
+    ESCREVA("Pacientes aguardando atendimento:")
+    PARA CADA paciente EM fila FACA
+        ESCREVA(paciente.nome, paciente.cpf)
+    FIMPARA
+    // Remover o primeiro paciente
+    paciente <- REMOVER_DO_INICIO(fila)
+    ESCREVA("Paciente chamado para atendimento:")
+    ESCREVA(paciente.nome, paciente.cpf)
+    // Exibir pacientes restantes
+    ESCREVA("Pacientes que permanecem na fila:")
+    PARA CADA paciente EM fila FACA
+        ESCREVA(paciente.nome, paciente.cpf)
+    FIMPARA FIM
